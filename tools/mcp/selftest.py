@@ -48,6 +48,12 @@ def main() -> int:
     print(f"resources/read {uri}: {len(text)} chars")
     bad += 0 if len(text) > 1000 else 1
 
+    sm = call(proc, {"jsonrpc": "2.0", "id": 30, "method": "resources/read",
+                     "params": {"uri": "design://state-map"}})
+    sm_text = sm["result"]["contents"][0]["text"]
+    print(f"resources/read design://state-map: {len(sm_text)} chars")
+    bad += 0 if "Booking closed" in sm_text else 1
+
     tools = call(proc, {"jsonrpc": "2.0", "id": 4, "method": "tools/list"})["result"]["tools"]
     print(f"tools/list: {', '.join(t['name'] for t in tools)}")
 

@@ -2,8 +2,8 @@
 """Traceability check: reglament → specs → contract.
 
 Checks:
-1. every §N.M reference in the specs, the PRD and the contract points to an existing clause of
-   the reglament edition in force;
+1. every §N.M reference in the specs, pending OpenSpec changes, the PRD, the contract and
+   `design/state-map.md` points to an existing clause of the reglament edition in force;
 2. every OpenSpec requirement references a reglament clause or an owner decision (D-NN);
 3. every error code from ErrorCode in the contract is mapped to a reglament clause or marked as
    technical (the table in the ErrorCode description);
@@ -23,9 +23,14 @@ sys.path.insert(0, str(ROOT))
 from tools.reglament import active_text, points  # noqa: E402
 
 SPECS = sorted((ROOT / "openspec" / "specs").glob("*/spec.md"))
+PENDING_CHANGES = sorted(
+    p for p in (ROOT / "openspec" / "changes").glob("**/*.md")
+    if "archive" not in p.parts
+)
 CONTRACT = ROOT / "api" / "openapi.yaml"
 PRD = ROOT / "docs" / "product" / "PRD.md"
 DECISIONS = ROOT / "docs" / "product" / "owner-decisions.md"
+STATE_MAP = ROOT / "design" / "state-map.md"
 
 
 
@@ -52,7 +57,10 @@ def main() -> int:
     errors: list[str] = []
 
     contract = CONTRACT.read_text(encoding="utf-8")
-    for path in [*SPECS, PRD, CONTRACT]:
+    extra_docs = [PRD, CONTRACT, STATE_MAP, *PENDING_CHANGES]
+    for path in [*SPECS, *extra_docs]:
+        if not path.exists():
+            continue
         for ref in sorted(cited(path.read_text(encoding="utf-8")) - valid):
             errors.append(f"{path.relative_to(ROOT)}: §{ref} is not in {reg_id}")
 

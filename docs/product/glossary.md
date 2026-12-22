@@ -4,6 +4,13 @@ One concept — one word. The code and the API use the identifier given in paren
 
 - **Window** (`window`) — the interval in which a host accepts submissions (for example,
   Thu 15:00–18:00). Created by a teacher. Not "session", not "shift", not "appointment block".
+  `Window.status` in the current contract is `open` or `cancelled` only. Cancelling a window
+  (§2.5) is not the same thing as refusing a booking for another reason.
+- **Booking closed (current UI)** — the slot caption used when `taken = false` and
+  `bookable = false` (`design/state-map.md` §1, variant `closed`). Today that row is written
+  for the 2-hour threshold (§3.4). It is not a cancelled window, and it is not a taken slot.
+  A new window-level state must not reuse this caption or this variant unless the owner and
+  the state map say so.
 - **Slot** (`slot`) — a fixed-length part of a window (15 minutes by default) for one student. Not
   "cell", not "row".
 - **Booking** (`booking`) — a student, a slot and an assignment. Statuses: `active`, `cancelled`. Not

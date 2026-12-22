@@ -11,6 +11,9 @@ The reglament in force — `reglament://REG-QUEUE-2` (the edition is picked by `
 by number). OpenSpec specs — `spec://windows`, `spec://booking`, `spec://attendance`. The contract —
 `contract://openapi`, versioned from `info.version`. The repository rules for agents —
 `agents://AGENTS.md`, and the project skill «how to change a booking rule» — `skill://rule-change`.
+Owner decisions and open questions — `decisions://owner-decisions` (`Q-NN` is not a decision).
+Visible states — `design://state-map`. Terms — `glossary://glossary`. MVP scope —
+`product://prd`.
 
 ## Tools — `tools/call`
 
@@ -41,3 +44,7 @@ takes the single entry `python3 tools/mcp/server.py` from there.
   — only the quoted clauses make it into the context.
 - `resources/read {"uri": "reglament://REG-QUEUE-3"}` — the draft is not served: that is an error
   `unknown edition: reglament://REG-QUEUE-3 (the one in force is REG-QUEUE-2)`.
+- `resources/read {"uri": "design://state-map"}` — the current slot caption “Booking closed” and
+  the rule that a missing row is a defect.
+- `tools/call {"name": "search_reglament", "arguments": {"query": "temporarily close booking on a window"}}`
+  — nearest passages (no-shows, cancelled window, §2.4). A hit is not a rule for a new scenario.

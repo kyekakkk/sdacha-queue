@@ -117,7 +117,8 @@ header (course sign-in, D-12).
 ## 6. Out of MVP
 
 Waiting list (D-13), a separate reschedule operation, notifications (D-17), grades, real
-authorisation (D-12), multiple courses, delayed opening of booking.
+authorisation (D-12), multiple courses, delayed opening of booking. Temporary close of booking
+on a window is also not in the current MVP reglament; see §7 question 6.
 
 ## 7. Open questions
 
@@ -130,3 +131,6 @@ authorisation (D-12), multiple courses, delayed opening of booking.
    D-21: the threshold does not apply, but nobody books a slot that has started (`TOO_LATE`).
 5. ~~Does an active booking whose slot has already started block a new booking for the assignment?~~
    Closed by decision D-19: it does not.
+6. Temporary close of booking on a window (the window stays, booking stops, then can open again)
+   is not in REG-QUEUE-2 and not in D-01…D-21. The unanswered points are Q-01…Q-07 in
+   [owner-decisions.md](owner-decisions.md). Do not treat them as decided.

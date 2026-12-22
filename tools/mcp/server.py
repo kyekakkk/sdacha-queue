@@ -33,6 +33,32 @@ SPECS_DIR = ROOT / "openspec" / "specs"
 CONTRACT = ROOT / "api" / "openapi.yaml"
 AGENTS = ROOT / "AGENTS.md"
 SKILL = ROOT / ".skills" / "rule-change" / "SKILL.md"
+EXTRA_RESOURCES = [
+    (
+        "decisions://owner-decisions",
+        ROOT / "docs" / "product" / "owner-decisions.md",
+        "Owner decisions D-NN and open questions Q-NN (questions are not decisions)",
+        "Owner decisions and open questions",
+    ),
+    (
+        "design://state-map",
+        ROOT / "design" / "state-map.md",
+        "API field → component variant → text; a missing row is a defect, not a guess",
+        "Design state map",
+    ),
+    (
+        "glossary://glossary",
+        ROOT / "docs" / "product" / "glossary.md",
+        "One concept — one word; current UI captions and Window.status values",
+        "Product glossary",
+    ),
+    (
+        "product://prd",
+        ROOT / "docs" / "product" / "PRD.md",
+        "MVP scope, scenarios and open questions",
+        "Product PRD",
+    ),
+]
 
 
 def contract_version() -> str:
@@ -84,6 +110,14 @@ def resources() -> list[dict]:
             "description": "How to change a booking or cancellation rule: input, what to change, checks",
             "mimeType": "text/markdown",
         })
+    for uri, path, description, name in EXTRA_RESOURCES:
+        if path.exists():
+            out.append({
+                "uri": uri,
+                "name": name,
+                "description": description,
+                "mimeType": "text/markdown",
+            })
     return out
 
 
@@ -105,6 +139,9 @@ def read_resource(uri: str) -> tuple[str, str]:
         return AGENTS.read_text(encoding="utf-8"), "text/markdown"
     if uri == "skill://rule-change" and SKILL.exists():
         return SKILL.read_text(encoding="utf-8"), "text/markdown"
+    for extra_uri, path, _description, _name in EXTRA_RESOURCES:
+        if uri == extra_uri and path.exists():
+            return path.read_text(encoding="utf-8"), "text/markdown"
     raise KeyError(f"unknown resource: {uri}")
 
 

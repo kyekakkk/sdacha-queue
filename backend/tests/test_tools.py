@@ -172,7 +172,15 @@ def test_mcp__ping_and_resource_list():
     assert server.handle({"jsonrpc": "2.0", "id": 1, "method": "ping"})["result"] == {}
     listed = server.handle({"jsonrpc": "2.0", "id": 2, "method": "resources/list"})
     uris = {r["uri"] for r in listed["result"]["resources"]}
-    assert {"contract://openapi", "reglament://REG-QUEUE-2", "skill://rule-change"} <= uris
+    assert {
+        "contract://openapi",
+        "reglament://REG-QUEUE-2",
+        "skill://rule-change",
+        "decisions://owner-decisions",
+        "design://state-map",
+        "glossary://glossary",
+        "product://prd",
+    } <= uris
 
 
 def test_mcp__draft_reglament_and_foreign_protocol_version_are_rejected():

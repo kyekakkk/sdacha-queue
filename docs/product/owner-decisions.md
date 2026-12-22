@@ -57,3 +57,36 @@ the course author.
   (`startsAt ≤ serverNow`) is not booked by anyone, a teacher included: `409 TOO_LATE`. A slot that
   has not started is booked by a teacher at any lead time — the 2-hour threshold (§3.4) applies to
   self-booking only.
+
+## Open questions (not decisions)
+
+These items are **not** owner decisions and **not** reglament clauses. An agent must not turn them
+into `D-NN`, invent a `§N.M`, or implement the behaviour. If a task needs an answer, stop and ask
+the owner.
+
+The questions below come from a scenario that is not in REG-QUEUE-2: a teacher temporarily closes
+booking on one window, with a reason, without cancelling the window; a student still sees the
+window and cannot book its slots; after the window is opened again, booking follows the usual
+rules. Mass closing, notifications, approvals and moving bookings are out of that scenario.
+
+REG-QUEUE-2 §2.4 says booking opens immediately after the window is published. §2.5 is about
+cancelling a window, which cancels its bookings. Neither clause covers a temporary close.
+
+- **Q-01. Who may close and reopen booking on a window?** The scenario names a teacher. May the
+  window host who is an assistant do the same? D-07 already says an assistant cannot open or
+  cancel a window.
+- **Q-02. What happens to existing active bookings while booking is closed?** The window is not
+  cancelled, so §2.5 does not apply. May the student still cancel? May the host still mark
+  attendance after the slot starts? May the host or a teacher still cancel a booking with a reason
+  (§4.3)?
+- **Q-03. May a teacher still book a student onto a closed window?** §3.5 and D-21 let a teacher
+  book a student in cases where self-booking is closed. The scenario says a student cannot book.
+  It does not say what a teacher may do.
+- **Q-04. Is a reason mandatory on close, on reopen, or on both?** The scenario says the teacher
+  gives a reason when closing, and the student sees it. Reopen is not specified.
+- **Q-05. Can booking be closed or reopened after the window has started, or after it has ended?**
+- **Q-06. What happens if someone tries to close a cancelled window, or cancel a window whose
+  booking is closed?**
+- **Q-07. After reopen, do §3.4 and §3.5 apply at once, including slots that are already inside
+  the 2-hour threshold?** The scenario says “usual rules”. Which slots count as available still
+  depends on those rules.
