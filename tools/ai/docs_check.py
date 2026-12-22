@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Deterministic part of the documentation check against the contract and the reglament.
 
-Checks every *.md in README.md, docs/help/, backend/README.md, frontend/README.md:
+Checks every *.md in README.md, docs/help/, backend/README.md, frontend/README.md,
+design/state-map.md:
 1. mentioned `/api/...` paths exist in api/openapi.yaml ({x} parameters are compared as a template);
 2. mentioned UPPER_CASE error codes from the code dictionary exist in the contract;
 3. §N.M references point to an existing clause of the reglament edition in force;
@@ -60,7 +61,8 @@ def main() -> int:
     hours = reglament_hours(reg)
 
     docs = [ROOT / "README.md", *sorted((ROOT / "docs" / "help").glob("*.md")),
-            ROOT / "backend" / "README.md", ROOT / "frontend" / "README.md"]
+            ROOT / "backend" / "README.md", ROOT / "frontend" / "README.md",
+            ROOT / "design" / "state-map.md"]
     errors: list[str] = []
     checked = []
     for doc in docs:

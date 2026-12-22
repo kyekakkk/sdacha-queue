@@ -88,9 +88,15 @@ def review(base: str, head: str, checks: str | None) -> str:
         p = ROOT / "openspec" / "specs" / name / "spec.md"
         if p.exists():
             spec_text += block(f"Spec {name} (current in head)", p.read_text(encoding="utf-8"), "md")
+    decisions = ROOT / "docs" / "product" / "owner-decisions.md"
+    state_map = ROOT / "design" / "state-map.md"
+    glossary = ROOT / "docs" / "product" / "glossary.md"
     parts = [
         "# PR review context",
         block("Repository rules (AGENTS.md)", (ROOT / "AGENTS.md").read_text(encoding="utf-8"), "md"),
+        block("Owner decisions and open questions", decisions.read_text(encoding="utf-8"), "md"),
+        block("State map (API → component)", state_map.read_text(encoding="utf-8"), "md"),
+        block("Glossary", glossary.read_text(encoding="utf-8"), "md"),
         block("Commits", log or "(none)"),
         block("Changed files", "\n".join(files) or "(none)"),
     ]

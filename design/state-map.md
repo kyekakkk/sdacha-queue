@@ -19,7 +19,9 @@ MSK time; the API uses UTC. `{…}` — a value substituted from the data.
 - `mine = true` — `mine`, caption “Yours: {Assignment.title}” (the assignment comes from
   `GET /api/bookings/my` by `slotId`); no action, a link to the booking card.
 - `taken = false`, `bookable = false` — `closed`, “Booking closed”; no action, the legend says “Less
-  than 2 hours to the start” (§3.4).
+  than 2 hours to the start” (§3.4). The same row currently also matches other `blockReason`
+  values on a free slot (`NO_SHOW_LIMIT`, and `WINDOW_CANCELLED` if a grid were shown). The
+  caption does not distinguish those reasons.
 - after `409 SLOT_TAKEN` on this slot — `lost` (taken and a red outline), “Just taken”;
   re-read the window and drop the selection.
 
@@ -137,3 +139,25 @@ bookings.”; the day schedule — “Could not load the day schedule.”.
 
 Empty states: for a student — “No windows this week. A teacher publishes windows in advance — check
 back later”; in the day schedule — “No windows on this day”.
+
+## 7. States the current API does not have
+
+These rows are **not** implemented and **not** decided. They exist so an agent does not reuse an
+old variant for a new meaning.
+
+A temporary close of booking on a window (the window is not cancelled; the student still sees it;
+slots cannot be booked; the window shows a reason; booking can be opened again) has no field in
+`Window`, no `Window.status` value, and no row in sections 1–3. Open questions: Q-01…Q-07 in
+`docs/product/owner-decisions.md`.
+
+Until the owner answers and the contract gains fields:
+
+- do not draw this state as `Window.status = cancelled` / “Window cancelled”;
+- do not draw it as the slot variant `closed` / “Booking closed” from section 1 — that caption
+  already means a free slot the current user cannot book, written for §3.4;
+- do not draw it as `taken`;
+- do not invent a `WindowHeader` variant in the frontend. Stop and ask for a state-map row.
+
+The teacher currently has a day schedule (`screens/teacher-day.html`), not a window list with a
+“close booking” action. A new teacher control also needs a screen and a map row; do not hide it
+inside “Cancel window”.

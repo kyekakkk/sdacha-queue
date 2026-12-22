@@ -41,6 +41,12 @@ body:
       label: Expected in the contract
       description: Which operations, fields and error codes will appear or change. This is not a decision, but what the work will be checked against.
   - type: textarea
+    id: states
+    attributes:
+      label: Visible states
+      description: If the screen changes, name the new state and how it differs from «Window cancelled», slot «Booking closed», a taken slot, and other booking refusals. If the reglament has no clause, write «requires a reglament change».
+      placeholder: New window state … differs from …
+  - type: textarea
     id: out
     attributes:
       label: Out of scope

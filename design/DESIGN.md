@@ -43,7 +43,9 @@ label — so colour is not the only signal (WCAG 1.4.1):
 - **Taken** — `--surface-warm` with diagonal hatching, a soft outline, the label “Taken”.
 - **Yours** — `--accent-tint`, a 2 px ink outline, a check icon and the label “Yours: HW-3”.
 - **Booking closed (< 2 h)** — background fill, a dashed outline, a lock icon and the label “Booking
-  closed”.
+  closed”. This is a **slot** state. It is not “Window cancelled”, and it is not a window whose
+  booking a teacher has paused. A new window state needs its own row in
+  [state-map.md](state-map.md); do not reuse this slot variant for it.
 
 Why `--warn` rather than `--danger` for refusals by a rule: "someone just took the slot", "you are
 already booked", "too late" are normal operation, not a failure. Red marks only a no-show, the
@@ -79,7 +81,8 @@ All variants are in [`kit.html`](kit.html). Names match the future React compone
 - `SlotChip` — free, selected, taken, mine, closed, lost; data: `Slot.taken`, `Slot.mine`, server
   time.
 - `SlotGrid` — a `fieldset` with a radio group and a legend; data: `Window.slots[]`.
-- `WindowHeader` — open, cancelled; data: `Window.startsAt/endsAt/hostId/status`.
+- `WindowHeader` — open, cancelled; data: `Window.startsAt/endsAt/hostId/status`. There is no
+  third variant. A paused-booking window is not `cancelled`.
 - `BookingCard` — active (can cancel), active with confirmation, active (too late), cancelled, past
   with attendance; data: `Booking.*`.
 - `AttendanceRow` — awaiting start, running (mark), marked (read-only), cancelled, free; data:

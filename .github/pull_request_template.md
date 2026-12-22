@@ -11,6 +11,7 @@
 - OpenSpec change: `openspec/changes/<id>/` (or «behaviour does not change»)
 - Contract `api/openapi.yaml`: <!-- fields, codes, version; «unchanged» -->
 - Generated code regenerated: <!-- backend/scripts/gen.sh, the frontend client -->
+- State map `design/state-map.md`: <!-- new row, or «visible states unchanged» -->
 
 ## How it was verified
 
